@@ -47,13 +47,15 @@ export const brand = {
   year: 2026,
 } as const;
 
-/** Brand palette. Mirrors the @theme tokens in src/app/globals.css. No orange/amber. */
+/** Brand palette. Mirrors the @theme tokens in src/app/globals.css. Cool, no warm neutrals. */
 export const palette = {
-  teal: "#0F4C5C",
-  sand: "#F3E9DC",
+  paper: "#F5F6F5",
+  white: "#FFFFFF",
+  ink: "#16191C",
+  teal: "#0E4753",
   moss: "#5C7A4E",
   berry: "#8C2F39",
-  charcoal: "#1F2A2E",
+  greige: "#D9D6CE",
 } as const;
 
 export const flags = {
@@ -83,7 +85,13 @@ export const nav = [
   { href: "/mission", label: "Our mission" },
   { href: "/journal", label: "Journal" },
   { href: "/faq", label: "FAQ" },
-  { href: "/contact", label: "Contact" },
 ] as const;
+
+/** TODO_REAL_DATA: add real profile URLs; entries without an href render as plain labels. */
+export const socials: readonly { name: string; href: string }[] = [
+  { name: "Instagram", href: "" },
+  { name: "Facebook", href: "" },
+  { name: "YouTube", href: "" },
+];
 
 export const reserveCta = { href: "/early-access", label: "Reserve a plan" } as const;

@@ -1,8 +1,10 @@
-export function PawMark({ className = "h-9 w-9" }: { className?: string }) {
+export function PawMark({ className = "h-9 w-9", tone = "teal" }: { className?: string; tone?: "teal" | "light" }) {
+  const bg = tone === "teal" ? "var(--color-teal)" : "var(--color-white)";
+  const fg = tone === "teal" ? "var(--color-white)" : "var(--color-teal)";
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
-      <rect width="64" height="64" rx="14" fill="var(--color-teal)" />
-      <g fill="var(--color-sand)">
+      <rect width="64" height="64" rx="16" fill={bg} />
+      <g fill={fg}>
         <ellipse cx="20" cy="26" rx="5.5" ry="7.5" transform="rotate(-15 20 26)" />
         <ellipse cx="44" cy="26" rx="5.5" ry="7.5" transform="rotate(15 44 26)" />
         <ellipse cx="29" cy="17" rx="5" ry="7" />
@@ -13,11 +15,13 @@ export function PawMark({ className = "h-9 w-9" }: { className?: string }) {
   );
 }
 
-export function Logo() {
+export function Logo({ tone = "teal" }: { tone?: "teal" | "light" }) {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <PawMark />
-      <span className="font-display text-2xl font-semibold tracking-tight text-teal">Good Dog</span>
+      <PawMark tone={tone} />
+      <span className={`font-display text-[1.7rem] font-bold tracking-tight ${tone === "teal" ? "text-teal" : "text-white"}`}>
+        Good Dog
+      </span>
     </span>
   );
 }

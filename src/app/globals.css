@@ -1,31 +1,40 @@
 @import "tailwindcss";
 
 /*
-  Good Dog palette. ONLY these five brand colours (plus two derived tints below).
-  No orange / amber anywhere. Contrast notes (WCAG AA, computed):
-    teal on sand 7.9:1 | charcoal on sand 12.3:1 | berry on sand 6.8:1
-    sand on teal 7.9:1 | sand on berry 6.8:1 | sand on charcoal 12.3:1
-    moss on sand/paper is only 4.0-4.5:1, so moss is used for FILLS, borders and
-    illustration only; text that needs a green uses --color-moss-deep (5.9:1+).
+  Good Dog palette. Tailwind's default colour scale is removed so no off-brand
+  colour can be used by accident. Cool neutrals only.
+  Contrast (WCAG AA, computed): ink on paper 16:1 | teal on white 10:1 |
+  white on teal 10:1 | berry on white 8:1 | ink-soft on paper 7:1 |
+  greige on teal 6.4:1. Moss is used for fills and illustration; text that needs
+  a green uses moss-deep.
 */
 @theme {
-  --color-teal: #0F4C5C;
-  --color-sand: #F3E9DC;
-  --color-moss: #5C7A4E;
-  --color-berry: #8C2F39;
-  --color-charcoal: #1F2A2E;
-
-  /* Derived tints (mixes of the palette, not new hues) */
-  --color-paper: color-mix(in srgb, #ffffff 55%, var(--color-sand));
-  --color-moss-deep: color-mix(in srgb, var(--color-moss) 65%, var(--color-charcoal));
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-paper: #f5f6f5;
+  --color-mist: #eaedec;
+  --color-ink: #16191c;
+  --color-ink-soft: #4a5256;
+  --color-teal: #0e4753;
+  --color-teal-deep: #09323b;
+  --color-teal-soft: #2f6672;
+  --color-moss: #5c7a4e;
+  --color-moss-deep: #3d5833;
+  --color-berry: #8c2f39;
+  --color-greige: #d9d6ce;
 
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 :root {
-  --background: var(--color-sand);
-  --foreground: var(--color-charcoal);
+  --paper: #f5f6f5;
+  --white: #ffffff;
+  --ink: #16191c;
+  --teal: #0e4753;
+  --moss: #5c7a4e;
+  --berry: #8c2f39;
+  --greige: #d9d6ce;
 }
 
 html {
@@ -33,33 +42,43 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3, h4, .font-display {
+h1,
+h2,
+h3,
+h4,
+.font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+img {
+  max-width: 100%;
 }
 
 /* Focus: always visible, AA contrast on light and dark surfaces */
 :focus-visible {
-  outline: 3px solid var(--color-teal);
+  outline: 3px solid var(--teal);
   outline-offset: 3px;
   border-radius: 4px;
 }
 .on-dark :focus-visible {
-  outline-color: var(--color-sand);
+  outline-color: var(--white);
 }
 
 ::selection {
-  background: var(--color-teal);
-  color: var(--color-sand);
+  background: var(--teal);
+  color: var(--white);
 }
 
 .skip-link {
@@ -67,8 +86,8 @@ h1, h2, h3, h4, .font-display {
   left: 1rem;
   top: -4rem;
   z-index: 100;
-  background: var(--color-charcoal);
-  color: var(--color-sand);
+  background: var(--ink);
+  color: var(--white);
   padding: 0.75rem 1rem;
   border-radius: 0.5rem;
   transition: top 0.15s ease;
@@ -77,89 +96,226 @@ h1, h2, h3, h4, .font-display {
   top: 1rem;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.65rem 1.4rem;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 1.2;
-  text-decoration: none;
-  border: 2px solid transparent;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-}
-.btn:hover { transform: translateY(-1px); }
-.btn-primary { background: var(--color-teal); color: var(--color-sand); }
-.btn-primary:hover { background: var(--color-charcoal); }
-.btn-berry { background: var(--color-berry); color: var(--color-sand); }
-.btn-berry:hover { background: var(--color-charcoal); }
-.btn-ghost { border-color: var(--color-teal); color: var(--color-teal); background: transparent; }
-.btn-ghost:hover { background: var(--color-teal); color: var(--color-sand); }
-.btn-light { background: var(--color-sand); color: var(--color-teal); }
-.btn-light:hover { background: var(--color-paper); }
-.btn[disabled], .btn[aria-disabled="true"] {
-  opacity: 1;
-  background: transparent;
-  color: var(--color-charcoal);
-  border: 2px dashed var(--color-charcoal);
-  cursor: not-allowed;
-  transform: none;
+@layer components {
+  .wrap {
+    width: min(100% - 2.5rem, 78rem);
+    margin-inline: auto;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      width: min(100% - 4rem, 78rem);
+    }
+  }
+  .wrap-narrow {
+    width: min(100% - 2.5rem, 48rem);
+    margin-inline: auto;
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.9rem;
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    text-decoration: none;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn-primary {
+    background: var(--teal);
+    color: var(--white);
+  }
+  .btn-primary:hover {
+    background: var(--ink);
+  }
+  .btn-berry {
+    background: var(--berry);
+    color: var(--white);
+  }
+  .btn-berry:hover {
+    background: var(--ink);
+  }
+  .btn-ghost {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: transparent;
+  }
+  .btn-ghost:hover {
+    background: var(--teal);
+    color: var(--white);
+  }
+  .btn-light {
+    background: var(--white);
+    color: var(--teal);
+  }
+  .btn-light:hover {
+    background: var(--greige);
+  }
+  .btn-outline-light {
+    border-color: var(--white);
+    color: var(--white);
+    background: transparent;
+  }
+  .btn-outline-light:hover {
+    background: var(--white);
+    color: var(--teal);
+  }
+  .btn[disabled],
+  .btn[aria-disabled="true"] {
+    background: transparent;
+    color: var(--ink);
+    border: 2px dashed var(--ink);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .link-u {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .link-u:hover {
+    background-size: 0% 1.5px;
+    background-position: 100% 100%;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    border-radius: 1.25rem;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    border: 2px solid color-mix(in srgb, var(--ink) 55%, transparent);
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+  }
+  textarea.field {
+    border-radius: 1rem;
+  }
+  .field::placeholder {
+    color: var(--ink-soft, #4a5256);
+    opacity: 0.85;
+  }
+
+  .prose-maitri p {
+    margin: 0 0 1.25rem;
+    max-width: 65ch;
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+  .prose-maitri h2 {
+    font-size: 1.9rem;
+    margin: 2.5rem 0 0.9rem;
+    color: var(--teal);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--teal) transparent;
+  }
+
+  .rise-1 {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .rise-2 {
+    animation: rise 0.8s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .rise-3 {
+    animation: rise 0.8s 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .drawer-in {
+    animation: slide-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .fade-in {
+    animation: fade 0.2s ease both;
+  }
 }
 
-.card {
-  background: var(--color-paper);
-  border: 1px solid color-mix(in srgb, var(--color-charcoal) 18%, transparent);
-  border-radius: 1.25rem;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-.field {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.6rem 0.9rem;
-  border-radius: 0.75rem;
-  border: 2px solid color-mix(in srgb, var(--color-charcoal) 55%, transparent);
-  background: var(--color-paper);
-  color: var(--color-charcoal);
-  font: inherit;
+details > summary {
+  list-style: none;
 }
-
-.prose-maitri p { margin: 0 0 1.1rem; max-width: 65ch; }
-.prose-maitri h2 { font-size: 1.6rem; margin: 2rem 0 0.75rem; }
-
-.placeholder-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 1rem;
-  border: 2px dashed var(--color-moss);
-  background:
-    repeating-linear-gradient(135deg,
-      color-mix(in srgb, var(--color-moss) 10%, transparent) 0 12px,
-      transparent 12px 24px),
-    var(--color-paper);
-  color: var(--color-moss-deep);
-  font-size: 0.9rem;
-  font-weight: 500;
-  border-radius: 1rem;
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .plus-v {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .btn:hover { transform: none; }
+  .btn:hover {
+    transform: none;
+  }
 }
 
 @media (forced-colors: active) {
-  .btn { border-color: ButtonText; }
+  .btn {
+    border-color: ButtonText;
+  }
 }

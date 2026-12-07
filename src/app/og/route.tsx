@@ -15,17 +15,17 @@ export async function GET(req: Request) {
           flexDirection: "column",
           justifyContent: "space-between",
           background: palette.teal,
-          color: palette.sand,
+          color: palette.paper,
           padding: 72,
           fontFamily: "serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 44, fontWeight: 700 }}>
-          <div style={{ width: 64, height: 64, borderRadius: 16, background: palette.sand, display: "flex" }} />
+          <div style={{ width: 64, height: 64, borderRadius: 16, background: palette.paper, display: "flex" }} />
           {brand.name}
         </div>
         <div style={{ display: "flex", fontSize: 76, lineHeight: 1.1, fontWeight: 700 }}>{title}</div>
-        <div style={{ display: "flex", fontSize: 32, color: palette.sand }}>{sub}</div>
+        <div style={{ display: "flex", fontSize: 32, color: palette.paper }}>{sub}</div>
       </div>
     ),
     { width: 1200, height: 630 },

@@ -4,6 +4,9 @@ export type JournalPost = {
   excerpt: string;
   date: string; // ISO
   readMins: number;
+  tag: string;
+  cover: string;
+  coverAlt: string;
   body: { h?: string; p: string }[];
 };
 
@@ -15,6 +18,9 @@ export const posts: JournalPost[] = [
     excerpt: "A calm, general guide to portions: start with the pack, then watch your dog.",
     date: "2026-12-01",
     readMins: 2,
+    tag: "Feeding",
+    cover: "/images/journal-1.jpg",
+    coverAlt: "A dog waiting patiently beside its food bowl",
     body: [
       {
         p: "There is no single right number for every dog. Two dogs of the same weight can need quite different amounts, because age, activity, breed and even the weather change how much energy they use.",
@@ -43,6 +49,9 @@ export const posts: JournalPost[] = [
     excerpt: "What to look for on the back of the bag, in plain language.",
     date: "2026-12-03",
     readMins: 2,
+    tag: "Labels",
+    cover: "/images/journal-2.jpg",
+    coverAlt: "An owner reading the label on a bag of dog food",
     body: [
       {
         p: "Dog-food labels can feel like a puzzle. A few simple habits make them much easier to read, whichever brand you choose.",

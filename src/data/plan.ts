@@ -57,7 +57,7 @@ export function buildPlan(input: PlanInput): PlanResult {
     notes.push("Lower fat, made for older dogs.");
   } else {
     food = bySlug("everyday-chicken-rice-dry");
-    notes.push("A steady everyday recipe, gentle on tummies.");
+    notes.push("A steady everyday recipe for adult dogs.");
   }
 
   const sizeScore = { S: 0, M: 1, L: 2, XL: 3 }[input.size];

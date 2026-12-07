@@ -14,6 +14,7 @@ import { formatPrice } from "@/data/products";
 import { postSubscribe } from "./SubscribeForm";
 import { SampleBadge } from "./PreviewRibbon";
 import { welfareShort } from "@/site.config";
+import { ImageFill } from "./ImageFill";
 
 type Result = { s: "idle" } | { s: "sending" } | { s: "done"; msg: string } | { s: "error"; msg: string };
 
@@ -38,7 +39,7 @@ function Choice<T extends string>({
           <label
             key={o.id}
             className={`block cursor-pointer rounded-xl border-2 p-3 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-teal ${
-              value === o.id ? "border-teal bg-teal text-sand" : "border-charcoal/30 bg-paper"
+              value === o.id ? "border-teal bg-teal text-white" : "border-ink/30 bg-mist"
             }`}
           >
             <input
@@ -58,7 +59,7 @@ function Choice<T extends string>({
   );
 }
 
-export function PlanBuilder() {
+export function PlanBuilder({ imageMap }: { imageMap: Record<string, boolean> }) {
   const [size, setSize] = useState<Size | null>(null);
   const [age, setAge] = useState<Age | null>(null);
   const [activity, setActivity] = useState<Activity | null>(null);
@@ -107,12 +108,17 @@ export function PlanBuilder() {
         </span>
       </label>
 
-      <section aria-live="polite" aria-label="Your suggested plan" className="card border-2 border-teal p-6">
+      <section aria-live="polite" aria-label="Your suggested plan" className="card border-2 border-teal p-6 md:p-8">
         {!plan ? (
           <p>Choose a size, age and activity level and your suggested plan appears here.</p>
         ) : (
           <div className="space-y-4">
-            <h3 className="text-2xl font-semibold text-teal">Your suggested plan</h3>
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+              <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-greige">
+                <ImageFill src={plan.food.image} alt={plan.food.name} exists={!!imageMap[plan.food.slug]} sizes="112px" showLabel={false} />
+              </div>
+              <h3 className="text-3xl font-semibold text-teal">Your suggested plan</h3>
+            </div>
             <dl className="grid gap-4 sm:grid-cols-3">
               <div>
                 <dt className="text-sm font-medium">Suggested food</dt>
@@ -137,7 +143,7 @@ export function PlanBuilder() {
               <li>{welfareShort()} funds dog rescue and welfare.</li>
             </ul>
 
-            <form onSubmit={reserve} className="space-y-3 border-t border-charcoal/20 pt-4">
+            <form onSubmit={reserve} className="space-y-3 border-t border-ink/20 pt-4">
               <p className="text-sm">
                 Subscriptions are not open yet. Leave your email to reserve this plan and we will contact you when they are. Nothing is ordered or charged.
               </p>

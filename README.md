@@ -29,7 +29,8 @@ Fonts (Fraunces, DM Sans) are self-hosted via `@fontsource`; there are no calls 
 | Sign-up endpoint | `src/app/api/subscribe/route.ts` |
 | Palette tokens (Tailwind v4 `@theme`) | `src/app/globals.css` |
 
-Palette: teal `#0F4C5C`, sand `#F3E9DC`, moss `#5C7A4E`, berry `#8C2F39`, charcoal `#1F2A2E`. No orange or amber. Moss is used for fills and illustration only (4.0:1 on sand, below AA for text); a darker mix `--color-moss-deep` is used where green text is needed.
+Palette: deep teal `#0E4753` (primary), cool off-white `#F5F6F5` and white, ink `#16191C`, moss `#5C7A4E`, berry `#8C2F39` (used sparingly), greige `#D9D6CE`. No yellow, cream, sand, gold, orange or amber. Tailwind's default colours are removed in `globals.css`.
+Images: drop files into `public/images/` (see its README); until then gradient fallbacks show.
 
 ## Site modes (`NEXT_PUBLIC_SITE_MODE`)
 

@@ -74,12 +74,14 @@ export const breadcrumbLd = (items: { name: string; path: string }[]) => ({
   })),
 });
 
-export const productLd = (p: Product) => ({
+export const productLd = (p: Product, imageExists = false) => ({
   "@context": "https://schema.org",
   "@type": "Product",
   name: SITE_MODE === "preview" ? `${p.name} (sample)` : p.name,
-  description: p.blurb,
+  description: p.description,
   category: p.category,
+  sku: p.slug,
+  ...(imageExists ? { image: [abs(p.image)] } : {}),
   brand: { "@type": "Brand", name: brand.name },
   url: abs(`/shop/${p.slug}`),
   // Offers are only published in live mode: sample prices must never be machine-readable offers.
@@ -113,7 +115,7 @@ export const faqLd = (faqs: Faq[]) => ({
   })),
 });
 
-export const articleLd = (post: JournalPost) => ({
+export const articleLd = (post: JournalPost, imageExists = false) => ({
   "@context": "https://schema.org",
   "@type": "Article",
   headline: post.title,
@@ -123,5 +125,5 @@ export const articleLd = (post: JournalPost) => ({
   mainEntityOfPage: abs(`/journal/${post.slug}`),
   author: { "@type": "Organization", name: brand.name },
   publisher: { "@type": "Organization", name: brand.name },
-  image: abs(ogUrl(post.title)),
+  image: imageExists ? abs(post.cover) : abs(ogUrl(post.title)),
 });

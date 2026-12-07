@@ -13,7 +13,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader title="Contact" intro="Questions, ideas or welfare partnership enquiries." trail={[{ name: "Contact", path: "/contact" }]} />
-      <div className="mx-auto grid max-w-5xl gap-10 px-5 py-12 md:grid-cols-2">
+      <div className="wrap grid gap-10 py-12 md:grid-cols-2">
         <div>
           <h2 className="text-2xl font-semibold text-teal">Send a message</h2>
           <p className="mb-4 mt-1 text-sm">Messages are only delivered once the contact inbox is connected. You&apos;ll see a clear confirmation or a clear notice.</p>

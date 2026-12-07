@@ -4,7 +4,7 @@ import { SubscribeForm } from "@/components/SubscribeForm";
 import { flags } from "@/site.config";
 
 export const metadata = pageMeta({
-  title: "Reserve a plan",
+  title: "Reserve a dog food plan",
   description: "Be first to hear when Good Dog plans open. Nothing is ordered or charged.",
   path: "/early-access",
 });
@@ -13,11 +13,13 @@ export default function EarlyAccessPage() {
   return (
     <>
       <PageHeader
-        title="Reserve a plan"
-        intro="Subscriptions aren't open yet. Leave your email and we'll tell you first."
+        title="Reserve a dog food plan"
+        image="/images/hero.jpg"
+        imageAlt="A dog and its owner walking together"
+        intro={<>Subscriptions aren&apos;t open yet. Leave your email to reserve a <strong className="font-bold">dog food plan</strong> and we&apos;ll tell you first.</>}
         trail={[{ name: "Reserve a plan", path: "/early-access" }]}
       />
-      <div className="mx-auto max-w-xl px-5 py-12">
+      <div className="wrap-narrow py-12">
         <SubscribeForm source="early-access" button="Reserve a plan" />
         <p className="mt-4 text-sm">
           This registers your interest only. It is not an order and no payment is taken.

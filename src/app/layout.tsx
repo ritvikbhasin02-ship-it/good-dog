@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource/fraunces/latin-400.css";
 import "@fontsource/fraunces/latin-400-italic.css";
 import "@fontsource/fraunces/latin-600.css";
+import "@fontsource/fraunces/latin-600-italic.css";
 import "@fontsource/fraunces/latin-700.css";
 import "@fontsource/dm-sans/latin-400.css";
 import "@fontsource/dm-sans/latin-500.css";
@@ -10,7 +11,11 @@ import "./globals.css";
 import { SITE_URL, brand, flags, palette } from "@/site.config";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { WelfareStrip } from "@/components/WelfareStrip";
+import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { CartProvider } from "@/components/CartProvider";
+import { CartDrawer } from "@/components/CartDrawer";
+import { products } from "@/data/products";
+import { productImageMap } from "@/lib/images";
 import { PreviewRibbon } from "@/components/PreviewRibbon";
 import { Analytics } from "@/components/Analytics";
 import { JsonLd } from "@/components/JsonLd";
@@ -45,12 +50,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en-GB">
       <body className="flex min-h-screen flex-col">
         <a href="#main" className="skip-link">Skip to content</a>
-        <WelfareStrip />
-        <Header />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <CartProvider>
+          <AnnouncementBar />
+          <Header />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <CartDrawer imageMap={productImageMap(products)} />
+        </CartProvider>
         <PreviewRibbon />
         <JsonLd data={orgLd()} />
         <JsonLd data={websiteLd()} />

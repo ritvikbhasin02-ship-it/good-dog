@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHeader title="Privacy" intro="Draft summary. A full policy is added before launch." trail={[{ name: "Privacy", path: "/privacy" }]} />
-      <div className="prose-maitri mx-auto max-w-3xl px-5 py-12">
+      <div className="prose-maitri wrap-narrow py-12">
         <p>We collect only what you give us: your email address, any message you write, and (if you use the plan builder) your dog&apos;s size, age and activity level so we can suggest a plan.</p>
         <h2>How we use it</h2>
         <p>To tell you when plans open, to reply to your message, and to improve the plan builder. We do not sell your data.</p>

@@ -3,7 +3,7 @@ import { SITE_URL } from "@/site.config";
 import { products } from "@/data/products";
 import { posts } from "@/data/journal";
 
-const staticPaths = ["/", "/shop", "/food", "/mission", "/journal", "/faq", "/early-access", "/contact", "/privacy", "/terms"];
+const staticPaths = ["/", "/shop", "/food", "/mission", "/about", "/journal", "/faq", "/early-access", "/contact", "/privacy", "/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => (p === "/" ? SITE_URL : `${SITE_URL}${p}`);

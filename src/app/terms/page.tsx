@@ -13,7 +13,7 @@ export default function TermsPage() {
   return (
     <>
       <PageHeader title="Terms" intro="Draft summary. Full terms are added before launch." trail={[{ name: "Terms", path: "/terms" }]} />
-      <div className="prose-maitri mx-auto max-w-3xl px-5 py-12">
+      <div className="prose-maitri wrap-narrow py-12">
         <p>{brand.name} is not yet taking orders. Products, packs and prices shown are samples and may change.</p>
         <h2>General information</h2>
         <p>Content on this site is general information about dog food and care. It is not veterinary advice. Please ask your vet about your dog&apos;s individual needs.</p>

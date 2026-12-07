@@ -52,21 +52,13 @@ export function SubscribeForm({
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate={false} className="space-y-3">
+    <form onSubmit={onSubmit} className="relative space-y-3">
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="flex-1">
           <label htmlFor={`${id}-email`} className={dark ? "sr-only" : "mb-1 block text-sm font-medium"}>
             Email address
           </label>
-          <input
-            id={`${id}-email`}
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            placeholder="you@example.com"
-            className="field"
-          />
+          <input id={`${id}-email`} name="email" type="email" required autoComplete="email" placeholder="you@example.com" className="field" />
         </div>
         <button type="submit" className={`btn self-end ${dark ? "btn-light" : "btn-primary"}`} disabled={state.s === "sending"}>
           {state.s === "sending" ? "Sending…" : button}
@@ -85,7 +77,7 @@ export function SubscribeForm({
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <p aria-live="polite" role="status" className={`min-h-6 text-sm font-medium ${state.s === "error" ? (dark ? "text-sand" : "text-berry") : ""}`}>
+      <p aria-live="polite" role="status" className={`min-h-6 text-sm font-medium ${dark ? "text-white" : state.s === "error" ? "text-berry" : ""}`}>
         {state.s === "done" || state.s === "error" ? state.msg : ""}
       </p>
     </form>
