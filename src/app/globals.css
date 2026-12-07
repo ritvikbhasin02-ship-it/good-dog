@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/*
+  Good Dog palette. ONLY these five brand colours (plus two derived tints below).
+  No orange / amber anywhere. Contrast notes (WCAG AA, computed):
+    teal on sand 7.9:1 | charcoal on sand 12.3:1 | berry on sand 6.8:1
+    sand on teal 7.9:1 | sand on berry 6.8:1 | sand on charcoal 12.3:1
+    moss on sand/paper is only 4.0-4.5:1, so moss is used for FILLS, borders and
+    illustration only; text that needs a green uses --color-moss-deep (5.9:1+).
+*/
+@theme {
+  --color-teal: #0F4C5C;
+  --color-sand: #F3E9DC;
+  --color-moss: #5C7A4E;
+  --color-berry: #8C2F39;
+  --color-charcoal: #1F2A2E;
+
+  /* Derived tints (mixes of the palette, not new hues) */
+  --color-paper: color-mix(in srgb, #ffffff 55%, var(--color-sand));
+  --color-moss-deep: color-mix(in srgb, var(--color-moss) 65%, var(--color-charcoal));
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --background: var(--color-sand);
+  --foreground: var(--color-charcoal);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+/* Focus: always visible, AA contrast on light and dark surfaces */
+:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-sand);
+}
+
+::selection {
+  background: var(--color-teal);
+  color: var(--color-sand);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--color-charcoal);
+  color: var(--color-sand);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--color-teal); color: var(--color-sand); }
+.btn-primary:hover { background: var(--color-charcoal); }
+.btn-berry { background: var(--color-berry); color: var(--color-sand); }
+.btn-berry:hover { background: var(--color-charcoal); }
+.btn-ghost { border-color: var(--color-teal); color: var(--color-teal); background: transparent; }
+.btn-ghost:hover { background: var(--color-teal); color: var(--color-sand); }
+.btn-light { background: var(--color-sand); color: var(--color-teal); }
+.btn-light:hover { background: var(--color-paper); }
+.btn[disabled], .btn[aria-disabled="true"] {
+  opacity: 1;
+  background: transparent;
+  color: var(--color-charcoal);
+  border: 2px dashed var(--color-charcoal);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.card {
+  background: var(--color-paper);
+  border: 1px solid color-mix(in srgb, var(--color-charcoal) 18%, transparent);
+  border-radius: 1.25rem;
+}
+
+.field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 2px solid color-mix(in srgb, var(--color-charcoal) 55%, transparent);
+  background: var(--color-paper);
+  color: var(--color-charcoal);
+  font: inherit;
+}
+
+.prose-maitri p { margin: 0 0 1.1rem; max-width: 65ch; }
+.prose-maitri h2 { font-size: 1.6rem; margin: 2rem 0 0.75rem; }
+
+.placeholder-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  border: 2px dashed var(--color-moss);
+  background:
+    repeating-linear-gradient(135deg,
+      color-mix(in srgb, var(--color-moss) 10%, transparent) 0 12px,
+      transparent 12px 24px),
+    var(--color-paper);
+  color: var(--color-moss-deep);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:hover { transform: none; }
+}
+
+@media (forced-colors: active) {
+  .btn { border-color: ButtonText; }
+}
