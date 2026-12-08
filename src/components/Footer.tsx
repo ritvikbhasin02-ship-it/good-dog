@@ -60,9 +60,9 @@ export function Footer() {
           <p className="max-w-3xl font-display text-2xl leading-snug">
             {welfareLine()}{" "}
             {TRUST_URL ? (
-              <a href={TRUST_URL} rel="noopener" className="link-u">Good Dog is part of a family of brands that fund welfare work through our trust.</a>
+              <a href={TRUST_URL} rel="noopener" className="link-u">Good Dog is part of a family of brands. Our welfare share is planned for Aangan, our sister trust.</a>
             ) : (
-              <span>Good Dog is part of a family of brands that fund welfare work through our trust.</span>
+              <span>Good Dog is part of a family of brands. Our welfare share is planned for Aangan, our sister trust.</span>
             )}
           </p>
           <div className="mt-10 flex flex-col gap-4 text-sm text-greige md:flex-row md:items-center md:justify-between">

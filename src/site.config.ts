@@ -13,12 +13,12 @@ export const SITE_MODE: SiteMode = parseMode(process.env.NEXT_PUBLIC_SITE_MODE);
 
 /** Canonical origin. Set NEXT_PUBLIC_SITE_URL in production. */
 export const SITE_URL: string = (
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "production" ? "https://good-dog-theta.vercel.app" : "http://localhost:3000")
 ).replace(/\/+$/, "");
 
 /** Cross-link to the welfare family / trust site. */
 export const TRUST_URL: string | undefined =
-  process.env.NEXT_PUBLIC_TRUST_URL || undefined;
+  process.env.NEXT_PUBLIC_TRUST_URL || "https://aangan-mu.vercel.app";
 
 export const GA_ID: string | undefined =
   process.env.NEXT_PUBLIC_GA_ID || undefined;

@@ -102,7 +102,7 @@ export default function MissionPage() {
         <section className="on-dark mt-20 rounded-3xl bg-teal px-6 py-12 text-white md:px-14" aria-labelledby="family-h">
           <h2 id="family-h" className="text-3xl md:text-4xl">Part of a family of brands that do good</h2>
           <p className="mt-3 max-w-2xl text-white/90">
-            Good Dog sits alongside sister brands that fund welfare work through our trust.
+            Good Dog is part of a small family of brands. We plan to direct this welfare share to Aangan, our sister trust (in formation), for its street-dog care — feeding, basic vet care and shelter.
             {!TRUST_URL && " The link to the trust appears here once its site is live."}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">

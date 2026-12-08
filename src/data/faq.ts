@@ -23,7 +23,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Which welfare partners do you support?",
-    a: "We are finalising partners and will name them on the mission page before we take orders.",
+    a: "We plan to direct it to Aangan, our sister trust (in formation), for street-dog care — feeding, basic vet care and shelter. We will confirm this and name any other partners on the mission page before we take orders.",
   },
   {
     q: "How does the plan builder work?",
